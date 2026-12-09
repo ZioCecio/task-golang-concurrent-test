@@ -5,10 +5,13 @@ import (
 	"testing"
 )
 
+type FastWorker struct {}
+func (f *FastWorker) Work() {}
+
 func TestCounter(t *testing.T) {
 
 	t.Run("processing 3 times brings the counter to 3", func(t *testing.T) {
-		mw := &MeasuredWorker{Worker: &SlowWorker{}}
+		mw := &MeasuredWorker{Worker: &FastWorker{}}
 
 		mw.Work()
 		mw.Work()
