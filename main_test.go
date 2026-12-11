@@ -5,7 +5,8 @@ import (
 	"testing"
 )
 
-type FastWorker struct {}
+type FastWorker struct{}
+
 func (f *FastWorker) Work() {}
 
 func TestCounter(t *testing.T) {
@@ -22,7 +23,7 @@ func TestCounter(t *testing.T) {
 
 	t.Run("concurrent processing and counting", func(t *testing.T) {
 		wantedCount := 1000
-		mw := &MeasuredWorker{Worker: &SlowWorker{}}
+		mw := &MeasuredWorker{Worker: &FastWorker{}}
 
 		var wg sync.WaitGroup
 		wg.Add(wantedCount)

@@ -20,6 +20,6 @@ func (m *MeasuredWorker) Work() {
 func (m *MeasuredWorker) Value() int {
 	m.mutex.Lock()
 	defer m.mutex.Unlock()
-	
+
 	return m.value
 }
